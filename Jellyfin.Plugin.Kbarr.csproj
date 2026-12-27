@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-    <Version>0.1.6</Version>
+    <Version>0.1.7</Version>
     <RootNamespace>Jellyfin.Plugin.Kbarr</RootNamespace>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
@@ -19,11 +19,14 @@
     <PackageReference Include="System.Composition" Version="6.0.0" />
 
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    
   </ItemGroup>
 
   <ItemGroup>
     <None Remove="Configuration\configPage.html" />
     <EmbeddedResource Include="Configuration\configPage.html" />
   </ItemGroup>
+
+    <ItemGroup><EmbeddedResource Include="Web\kbarr.js" /></ItemGroup>
 
 </Project>

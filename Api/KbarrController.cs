@@ -9,7 +9,7 @@ namespace Jellyfin.Plugin.Kbarr.Api;
 
 [ApiController]
 [Route("Kbarr")]
-[Authorize(Policy = Policies.RequiresElevation)]
+[Authorize]
 public class KbarrController : ControllerBase
 {
     private readonly KbarrApiService _kbarr = new();
@@ -22,7 +22,14 @@ public class KbarrController : ControllerBase
     public async Task<IActionResult> Add([FromQuery] string title, CancellationToken ct)
         => Ok(await _kbarr.RequestAsync(title, ct));
 
+    [Authorize(Policy = Policies.RequiresElevation)]
     [HttpPost("Test")]
     public async Task<IActionResult> Test(CancellationToken ct)
         => Ok(await _kbarr.TestConnectionAsync(ct));
+
+    [HttpGet("ClientScript")]
+    [AllowAnonymous]
+    public IActionResult ClientScript() => File(
+        typeof(Plugin).Assembly.GetManifestResourceStream("Jellyfin.Plugin.Kbarr.Web.kbarr.js")!,
+        "application/javascript");
 }

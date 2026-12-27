@@ -1,0 +1,4 @@
+/home/kingbenny101/Code/jellyfin-plugin-kbarr/publish/Jellyfin.Plugin.Kbarr.dll
+/home/kingbenny101/Code/jellyfin-plugin-kbarr/publish/Jellyfin.Plugin.Kbarr.deps.json
+/home/kingbenny101/Code/jellyfin-plugin-kbarr/publish/Jellyfin.Plugin.Kbarr.pdb
+/home/kingbenny101/Code/jellyfin-plugin-kbarr/publish/Jellyfin.Plugin.Kbarr.xml

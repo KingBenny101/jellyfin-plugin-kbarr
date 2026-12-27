@@ -9,7 +9,7 @@ Request anime from Jellyfin directly to kbarr. Search the kbarr catalog from Jel
 ## Install
 
 1. Jellyfin Dashboard → Plugins → Catalog → Install plugin from URL
-2. Manifest: `https://raw.githubusercontent.com/KingBenny101/jellyfin-plugin-kbarr/main/plugin.json`
+2. Manifest: `https://raw.githubusercontent.com/KingBenny101/jellyfin-plugin-kbarr/main/manifest.json`
 3. Go to Plugins → Kbarr → enter your kbarr URL, username, and password → Save → Test Connection
 4. Restart Jellyfin
 

@@ -1,0 +1,138 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Jellyfin.Plugin.Kbarr</name>
+    </assembly>
+    <members>
+        <member name="T:Jellyfin.Plugin.Kbarr.Configuration.PluginConfiguration">
+            <summary>
+            Plugin configuration for the Kbarr Jellyfin plugin.
+            </summary>
+        </member>
+        <member name="M:Jellyfin.Plugin.Kbarr.Configuration.PluginConfiguration.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Jellyfin.Plugin.Kbarr.Configuration.PluginConfiguration"/> class.
+            </summary>
+        </member>
+        <member name="P:Jellyfin.Plugin.Kbarr.Configuration.PluginConfiguration.KbarrUrl">
+            <summary>
+            Gets or sets the kbarr server URL.
+            </summary>
+        </member>
+        <member name="P:Jellyfin.Plugin.Kbarr.Configuration.PluginConfiguration.KbarrUsername">
+            <summary>
+            Gets or sets the kbarr username.
+            </summary>
+        </member>
+        <member name="P:Jellyfin.Plugin.Kbarr.Configuration.PluginConfiguration.KbarrApiKey">
+            <summary>
+            Gets or sets the kbarr API key / password.
+            </summary>
+        </member>
+        <member name="P:Jellyfin.Plugin.Kbarr.Configuration.PluginConfiguration.IsEnabled">
+            <summary>
+            Gets or sets whether the plugin is enabled.
+            </summary>
+        </member>
+        <member name="P:Jellyfin.Plugin.Kbarr.Configuration.PluginConfiguration.KbarrToken">
+            <summary>
+            Gets or sets the cached bearer token for kbarr authentication.
+            </summary>
+        </member>
+        <member name="P:Jellyfin.Plugin.Kbarr.Configuration.PluginConfiguration.KbarrTokenExpiry">
+            <summary>
+            Gets or sets the token expiration time.
+            </summary>
+        </member>
+        <member name="T:Jellyfin.Plugin.Kbarr.Plugin">
+            <summary>
+            The main plugin class for the Kbarr Jellyfin plugin.
+            Allows users to request anime from Jellyfin directly to kbarr.
+            </summary>
+        </member>
+        <member name="M:Jellyfin.Plugin.Kbarr.Plugin.#ctor(MediaBrowser.Common.Configuration.IApplicationPaths,MediaBrowser.Model.Serialization.IXmlSerializer)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Jellyfin.Plugin.Kbarr.Plugin"/> class.
+            </summary>
+            <param name="applicationPaths">Instance of the <see cref="T:MediaBrowser.Common.Configuration.IApplicationPaths"/> interface.</param>
+            <param name="xmlSerializer">Instance of the <see cref="T:MediaBrowser.Model.Serialization.IXmlSerializer"/> interface.</param>
+        </member>
+        <member name="P:Jellyfin.Plugin.Kbarr.Plugin.Name">
+            <inheritdoc />
+        </member>
+        <member name="P:Jellyfin.Plugin.Kbarr.Plugin.Id">
+            <inheritdoc />
+        </member>
+        <member name="P:Jellyfin.Plugin.Kbarr.Plugin.Instance">
+            <summary>
+            Gets the current plugin instance.
+            </summary>
+        </member>
+        <member name="M:Jellyfin.Plugin.Kbarr.Plugin.GetPages">
+            <inheritdoc />
+        </member>
+        <member name="T:Jellyfin.Plugin.Kbarr.Services.KbarrApiService">
+            <summary>
+            Service for communicating with the kbarr API.
+            Handles authentication, search, and media requests.
+            Reads connection settings from the plugin configuration at call time.
+            </summary>
+        </member>
+        <member name="P:Jellyfin.Plugin.Kbarr.Services.KbarrApiService.IsEnabled">
+            <summary>
+            Gets or sets whether the plugin is enabled.
+            </summary>
+        </member>
+        <member name="P:Jellyfin.Plugin.Kbarr.Services.KbarrApiService.BaseUrl">
+            <summary>
+            Gets the configured base URL for the kbarr server.
+            </summary>
+        </member>
+        <member name="P:Jellyfin.Plugin.Kbarr.Services.KbarrApiService.Username">
+            <summary>
+            Gets the configured kbarr username.
+            </summary>
+        </member>
+        <member name="P:Jellyfin.Plugin.Kbarr.Services.KbarrApiService.Password">
+            <summary>
+            Gets the configured kbarr password / API key.
+            </summary>
+        </member>
+        <member name="M:Jellyfin.Plugin.Kbarr.Services.KbarrApiService.GetTokenAsync(System.Threading.CancellationToken)">
+            <summary>
+            Authenticates with kbarr and returns a bearer token.
+            </summary>
+        </member>
+        <member name="M:Jellyfin.Plugin.Kbarr.Services.KbarrApiService.SearchAsync(System.String,System.Threading.CancellationToken)">
+            <summary>
+            Searches kbarr for anime matching the given query.
+            </summary>
+        </member>
+        <member name="M:Jellyfin.Plugin.Kbarr.Services.KbarrApiService.RequestAsync(System.String,System.Threading.CancellationToken)">
+            <summary>
+            Requests (adds) an anime to kbarr by title.
+            Resolves the title to an AniDB ID via kbarr search, then adds it to the library.
+            </summary>
+        </member>
+        <member name="M:Jellyfin.Plugin.Kbarr.Services.KbarrApiService.TestConnectionAsync(System.Threading.CancellationToken)">
+            <summary>
+            Tests the connection to the kbarr server.
+            </summary>
+        </member>
+        <member name="T:Jellyfin.Plugin.Kbarr.Services.KbarrSearchResult">
+            <summary>
+            Represents a search result from kbarr.
+            </summary>
+        </member>
+        <member name="T:Jellyfin.Plugin.Kbarr.Services.KbarrRequestResult">
+            <summary>
+            Represents the result of a media request to kbarr.
+            </summary>
+        </member>
+        <member name="T:Jellyfin.Plugin.Kbarr.Services.KbarrTestResult">
+            <summary>
+            Represents the result of a connection test.
+            </summary>
+        </member>
+    </members>
+</doc>

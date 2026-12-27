@@ -19,7 +19,7 @@ Search for an anime in Jellyfin. kbarr results appear alongside library items. C
 
 ## Build
 
-Requires .NET 9.0 SDK.
+Requires .NET 10.0 SDK (Jellyfin 12.4 packages target .NET 10.0).
 
 ```bash
 make build        # dotnet build --configuration Release

@@ -1,0 +1,33 @@
+#!/bin/bash
+set -e
+
+VERSION="v$(cat VERSION)"
+
+echo "Releasing $VERSION"
+
+# Remove tag locally if it exists
+if git tag | grep -q "^$VERSION$"; then
+    echo "Tag $VERSION exists locally, removing..."
+    git tag -d "$VERSION"
+fi
+
+# Remove tag from remote if it exists
+if git ls-remote --tags origin | grep -q "refs/tags/$VERSION$"; then
+    echo "Tag $VERSION exists on remote, removing..."
+    git push origin ":refs/tags/$VERSION"
+fi
+
+# Delete the GitHub Release if it exists (requires gh cli)
+if gh release view "$VERSION" &>/dev/null; then
+    echo "GitHub Release $VERSION exists, deleting..."
+    gh release delete "$VERSION" --yes
+fi
+
+# Push any unpublished commits first so the tag lands on a reachable commit
+git push origin main
+
+# Push the tag (triggers the GitHub Actions release workflow)
+git tag "$VERSION"
+git push origin "$VERSION"
+
+echo "Done. $VERSION pushed. The release workflow will build and create the GitHub release."

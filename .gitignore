@@ -1,0 +1,12 @@
+# Build artifacts
+bin/
+obj/
+publish/
+*.zip
+*.dll
+*.pdb
+*.xml
+*.deps.json
+*.nupkg
+*.nuget.cache
+project.assets.json

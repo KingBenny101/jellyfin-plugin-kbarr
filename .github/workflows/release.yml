@@ -65,39 +65,19 @@ jobs:
           git checkout -B main FETCH_HEAD
 
           # Upsert the version entry in manifest.json
-          python3 -c "
-import json
+          TAG="${{ steps.tag.outputs.tag }}"
+          VERSION="${TAG#v}"
+          CHECKSUM="${{ steps.md5.outputs.checksum }}"
+          TIMESTAMP=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          CHANGELOG="Release $VERSION"
+          SOURCE_URL="https://github.com/KingBenny101/jellyfin-plugin-kbarr/releases/download/$TAG/Jellyfin.Plugin.Kbarr.zip"
 
-with open('manifest.json', 'r') as f:
-    manifest = json.load(f)
+          # Ensure we are on main and up to date before modifying manifest.json
+          git fetch origin main
+          git checkout -B main FETCH_HEAD
 
-entry = {
-    'version': '$VERSION',
-    'targetAbi': '12.4.0.0',
-    'sourceUrl': '$SOURCE_URL',
-    'checksum': '$CHECKSUM',
-    'changelog': '$CHANGELOG',
-    'timestamp': '$TIMESTAMP'
-}
-
-versions = manifest[0].get('versions', [])
-found = False
-for i, v in enumerate(versions):
-    if v['version'] == '$VERSION':
-        versions[i] = entry
-        found = True
-        break
-
-if not found:
-    versions.append(entry)
-
-manifest[0]['versions'] = versions
-
-with open('manifest.json', 'w') as f:
-    json.dump(manifest, f, indent=2)
-
-print(f'Upserted version {VERSION}')
-          "
+          # Upsert the version entry in manifest.json
+          TAG="$TAG" VERSION="$VERSION" CHECKSUM="$CHECKSUM" TIMESTAMP="$TIMESTAMP" SOURCE_URL="$SOURCE_URL" python3 scripts/update_manifest.py
 
           # Commit and push only if manifest.json changed
           if git diff --quiet manifest.json; then

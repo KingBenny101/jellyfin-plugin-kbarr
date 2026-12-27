@@ -4,7 +4,7 @@
     "guid": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
     "overview": "Request anime from Jellyfin directly to kbarr. Search kbarr anime catalog from Jellyfin search and request titles to be added to your kbarr library.",
     "description": "Request anime from Jellyfin directly to kbarr. Search kbarr anime catalog from Jellyfin search and request titles to be added to your kbarr library.",
-    "owner": "kbarr",
+    "owner": "KingBenny101",
     "category": "metadata",
     "versions": [
       {

@@ -1,12 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Composition;
-using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
 using Jellyfin.Plugin.Kbarr.Services;
-using MediaBrowser.Controller;
 using MediaBrowser.Controller.Library;
 using MediaBrowser.Controller.Entities;
 using MediaBrowser.Model.Configuration;
@@ -23,7 +21,6 @@ public class KbarrSearchProvider : IExternalSearchProvider
     private readonly ILibraryManager _libraryManager;
     private readonly KbarrApiService _kbarrService;
 
-    [ImportingConstructor]
     public KbarrSearchProvider(ILibraryManager libraryManager)
     {
         _libraryManager = libraryManager;

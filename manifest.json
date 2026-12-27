@@ -62,6 +62,14 @@
         "checksum": "53488f6e94372ac2194e0606f4a71500",
         "changelog": "Release 0.1.7",
         "timestamp": "2026-12-27T15:00:56Z"
+      },
+      {
+        "version": "0.1.8",
+        "targetAbi": "12.4.0.0",
+        "sourceUrl": "https://github.com/KingBenny101/jellyfin-plugin-kbarr/releases/download/v0.1.8/Jellyfin.Plugin.Kbarr.zip",
+        "checksum": "cea4a783cff93eb7f81ae79675455e53",
+        "changelog": "Release 0.1.8",
+        "timestamp": "2026-12-27T16:01:46Z"
       }
     ]
   }

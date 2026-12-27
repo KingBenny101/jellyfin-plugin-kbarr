@@ -14,6 +14,14 @@
         "checksum": "348eaedd905db062110658e0b86e42a3",
         "changelog": "Release v0.1.1 - Jellyfin plugin for kbarr anime requests",
         "timestamp": "2026-12-27T00:00:00Z"
+      },
+      {
+        "version": "0.1.2",
+        "targetAbi": "12.4.0.0",
+        "sourceUrl": "https://github.com/KingBenny101/jellyfin-plugin-kbarr/releases/download/v0.1.2/Jellyfin.Plugin.Kbarr.zip",
+        "checksum": "4d46a46ef3621a92f71a4677c92dc71d",
+        "changelog": "Release 0.1.2",
+        "timestamp": "2026-12-27T12:09:22Z"
       }
     ]
   }

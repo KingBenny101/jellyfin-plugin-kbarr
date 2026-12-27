@@ -14,9 +14,9 @@ public class PluginConfiguration : BasePluginConfiguration
     public PluginConfiguration()
     {
         // set default options here
-        KbarrUrl = "http://localhost:8080";
+        KbarrUrl = "http://localhost:8282";
         KbarrUsername = "admin";
-        KbarrApiKey = string.Empty;
+        KbarrPassword = string.Empty;
         IsEnabled = true;
     }
 
@@ -33,7 +33,7 @@ public class PluginConfiguration : BasePluginConfiguration
     /// <summary>
     /// Gets or sets the kbarr API key / password.
     /// </summary>
-    public string KbarrApiKey { get; set; }
+    public string KbarrPassword { get; set; }
 
     /// <summary>
     /// Gets or sets whether the plugin is enabled.

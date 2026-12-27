@@ -45,7 +45,7 @@ public class KbarrApiService
     /// <summary>
     /// Gets the configured kbarr password / API key.
     /// </summary>
-    private string? Password => Plugin.Instance?.Configuration?.KbarrApiKey;
+    private string? Password => Plugin.Instance?.Configuration?.KbarrPassword;
 
     /// <summary>
     /// Authenticates with kbarr and returns a bearer token.

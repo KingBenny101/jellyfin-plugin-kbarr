@@ -10,6 +10,11 @@ setInterval(function () {
         box.className = 'padded-left padded-right';
         page.appendChild(box);
     }
+    
+    var seerr = page.querySelector('.jellyseerr-section');
+    if (seerr && (box.compareDocumentPosition(seerr) & Node.DOCUMENT_POSITION_PRECEDING)) {
+        seerr.parentNode.insertBefore(box, seerr);
+    }   
 
     var term = input.value.trim();
     if (term !== box.dataset.typed) {          // wait until typing stops

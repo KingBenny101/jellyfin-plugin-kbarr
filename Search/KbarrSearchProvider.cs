@@ -15,12 +15,13 @@ namespace Jellyfin.Plugin.Kbarr.Search;
 /// <summary>
 /// Search provider that queries kbarr for anime titles and returns matching Jellyfin library items as search results.
 /// </summary>
-[Export(typeof(ISearchProvider))]
-public class KbarrSearchProvider : IExternalSearchProvider
+[Export(typeof(MediaBrowser.Controller.Library.ISearchProvider))]
+public class KbarrSearchProvider : MediaBrowser.Controller.Library.IExternalSearchProvider
 {
     private readonly ILibraryManager _libraryManager;
     private readonly KbarrApiService _kbarrService;
 
+    [ImportingConstructor]
     public KbarrSearchProvider(ILibraryManager libraryManager)
     {
         _libraryManager = libraryManager;

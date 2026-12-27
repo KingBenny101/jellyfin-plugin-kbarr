@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using Jellyfin.Plugin.Kbarr.Services;
 using MediaBrowser.Controller.Search;
 using MediaBrowser.Model.Entities;
+using MediaBrowser.Model.Search;
 
 namespace Jellyfin.Plugin.Kbarr.Search;
 

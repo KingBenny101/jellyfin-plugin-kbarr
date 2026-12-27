@@ -1,17 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
-using System.Threading;
-using System.Threading.Tasks;
 using Jellyfin.Plugin.Kbarr.Configuration;
-using Jellyfin.Plugin.Kbarr.Search;
 using Jellyfin.Plugin.Kbarr.Services;
 using MediaBrowser.Common.Configuration;
 using MediaBrowser.Common.Plugins;
-using MediaBrowser.Controller.Search;
 using MediaBrowser.Model.Plugins;
 using MediaBrowser.Model.Serialization;
-using Microsoft.Extensions.DependencyInjection;
 
 namespace Jellyfin.Plugin.Kbarr;
 
@@ -19,10 +14,8 @@ namespace Jellyfin.Plugin.Kbarr;
 /// The main plugin class for the Kbarr Jellyfin plugin.
 /// Allows users to request anime from Jellyfin directly to kbarr.
 /// </summary>
-public class Plugin : BasePlugin<PluginConfiguration>, IHasWebPages, IPluginServiceRegistrator
+public class Plugin : BasePlugin<PluginConfiguration>, IHasWebPages
 {
-    private readonly KbarrApiService _kbarrApiService;
-
     /// <summary>
     /// Initializes a new instance of the <see cref="Plugin"/> class.
     /// </summary>
@@ -32,7 +25,6 @@ public class Plugin : BasePlugin<PluginConfiguration>, IHasWebPages, IPluginServ
         : base(applicationPaths, xmlSerializer)
     {
         Instance = this;
-        _kbarrApiService = new KbarrApiService();
     }
 
     /// <inheritdoc />
@@ -45,30 +37,6 @@ public class Plugin : BasePlugin<PluginConfiguration>, IHasWebPages, IPluginServ
     /// Gets the current plugin instance.
     /// </summary>
     public static Plugin? Instance { get; private set; }
-
-    /// <summary>
-    /// Gets the kbarr API service instance.
-    /// </summary>
-    public KbarrApiService KbarrApiService => _kbarrApiService;
-
-    /// <inheritdoc />
-    public void Register(IServiceCollection services, IPluginConfiguration pluginConfiguration)
-    {
-        // Configure the API service from plugin configuration
-        if (pluginConfiguration is PluginConfiguration config)
-        {
-            _kbarrApiService.IsEnabled = config.IsEnabled;
-            _kbarrApiService.BaseUrl = config.KbarrUrl ?? string.Empty;
-            _kbarrApiService.Username = config.KbarrUsername ?? string.Empty;
-            _kbarrApiService.Password = config.KbarrApiKey ?? string.Empty;
-        }
-
-        // Register the search provider so Jellyfin discovers it automatically
-        services.AddSingleton<ILocalSearchProvider>(_ => new KbarrSearchProvider(_kbarrApiService));
-
-        // Register the API service for potential use by controllers
-        services.AddSingleton(_kbarrApiService);
-    }
 
     /// <inheritdoc />
     public IEnumerable<PluginPageInfo> GetPages()
